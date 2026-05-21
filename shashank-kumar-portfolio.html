@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shashank Kumar — Head of Organic Growth</title>
+<style>
+/* ─── RESET ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+
+/* ─── DESIGN TOKENS ─────────────────────────────────── */
+:root{
+  --teal-900:#061f18;
+  --teal-800:#0a4d3d;
+  --teal-700:#0d5c49;
+  --teal-600:#107a5e;
+  --teal-500:#14a07c;
+  --teal-200:#9fe0c8;
+  --teal-100:#c8f0e2;
+  --teal-50:#e8f8f2;
+
+  --ink:#0d1f1a;
+  --ink-2:#2c3d37;
+  --ink-3:#4a5e57;
+  --ink-4:#7a9088;
+  --rule:#dde8e4;
+  --bg:#ffffff;
+  --bg-2:#f6faf8;
+
+  --font-sans:'Inter','Helvetica Neue','Arial',sans-serif;
+  --font-serif:'Georgia','Times New Roman',serif;
+
+  --r-sm:4px;
+  --r-md:8px;
+  --r-lg:12px;
+
+  --max:920px;
+  --side-pad:28px;
+}
+
+/* ─── BASE ───────────────────────────────────────────── */
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7}
+a{color:var(--teal-600);text-decoration:none}
+a:hover{text-decoration:underline}
+img{display:block;max-width:100%}
+
+/* ─── NAV ────────────────────────────────────────────── */
+#topnav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+#topnav ul{
+  max-width:var(--max);margin:0 auto;padding:0 var(--side-pad);
+  display:flex;gap:0;list-style:none;
+}
+#topnav a{
+  display:block;padding:13px 14px;
+  font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);text-decoration:none;
+  border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+#topnav a:hover{color:var(--teal-600);border-bottom-color:var(--teal-600)}
+
+/* ─── WRAP ───────────────────────────────────────────── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--side-pad)}
+
+/* ─── HERO ───────────────────────────────────────────── */
+#hero{
+  background:var(--teal-800);
+  padding:72px var(--side-pad) 60px;
+}
+#hero .wrap{position:relative}
+
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:20px;padding:5px 14px;margin-bottom:24px;
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--teal-100);
+}
+.hero-kicker::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--teal-500)}
+
+h1.hero-name{
+  font-size:clamp(42px,7vw,68px);font-weight:800;line-height:1.0;
+  color:#ffffff;letter-spacing:-1.5px;margin-bottom:14px;
+}
+h1.hero-name em{font-style:normal;color:var(--teal-200)}
+
+.hero-titles{
+  display:flex;flex-wrap:wrap;gap:0;
+  font-size:14px;color:rgba(255,255,255,.65);
+  letter-spacing:.04em;margin-bottom:32px;
+}
+.hero-titles span{padding:0 12px;border-right:1px solid rgba(255,255,255,.2)}
+.hero-titles span:first-child{padding-left:0}
+.hero-titles span:last-child{border-right:none}
+
+.hero-summary{
+  font-family:var(--font-serif);font-size:17px;line-height:1.75;
+  color:rgba(255,255,255,.82);max-width:680px;margin-bottom:36px;
+}
+.hero-summary strong{color:#fff;font-weight:700}
+
+.hero-contact{
+  display:flex;flex-wrap:wrap;gap:14px 24px;
+  padding-top:28px;border-top:1px solid rgba(255,255,255,.15);
+}
+.contact-pill{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:rgba(255,255,255,.75);
+}
+.contact-pill .ci{font-size:16px;color:var(--teal-200)}
+.contact-pill a{color:var(--teal-100)}
+.contact-pill a:hover{color:#fff}
+
+/* ─── SECTION CHROME ─────────────────────────────────── */
+.section{padding:64px 0;border-bottom:1px solid var(--rule)}
+.section:last-of-type{border-bottom:none}
+
+.sec-eyebrow{
+  display:flex;align-items:center;gap:12px;
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal-600);margin-bottom:20px;
+}
+.sec-eyebrow::after{content:'';flex:1;height:1px;background:var(--rule)}
+
+h2.sec-heading{
+  font-size:clamp(22px,3.5vw,30px);font-weight:800;
+  color:var(--ink);line-height:1.15;margin-bottom:28px;
+  letter-spacing:-.4px;
+}
+
+/* ─── IMPACT STRIP ───────────────────────────────────── */
+#impact{
+  background:var(--teal-800);
+  padding:0;border-bottom:none;
+}
+.impact-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  border-top:1px solid rgba(255,255,255,.12);
+}
+@media(max-width:780px){.impact-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:460px){.impact-grid{grid-template-columns:repeat(2,1fr)}}
+
+.impact-cell{
+  padding:28px 20px;
+  text-align:center;
+  border-right:1px solid rgba(255,255,255,.1);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.impact-cell:last-child{border-right:none}
+.impact-num{
+  font-size:32px;font-weight:800;letter-spacing:-1px;
+  color:var(--teal-100);line-height:1;margin-bottom:6px;
+}
+.impact-lbl{
+  font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);line-height:1.4;
+}
+
+/* ─── ABOUT ──────────────────────────────────────────── */
+.about-cols{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:start}
+@media(max-width:640px){.about-cols{grid-template-columns:1fr}}
+
+.about-body p{
+  font-family:var(--font-serif);font-size:16.5px;line-height:1.82;
+  color:var(--ink-2);margin-bottom:18px;
+}
+.about-body p:last-child{margin-bottom:0}
+.about-body strong{color:var(--ink);font-weight:700}
+
+.about-sidebar{}
+.sidebar-card{
+  background:var(--teal-50);
+  border:1px solid var(--teal-100);
+  border-left:3px solid var(--teal-600);
+  border-radius:var(--r-lg);
+  padding:20px;
+  margin-bottom:16px;
+}
+.sidebar-card-label{
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--teal-600);margin-bottom:10px;
+}
+.sidebar-card-body{font-size:13px;color:var(--ink-2);line-height:1.6}
+.sidebar-card-body strong{color:var(--ink);font-weight:600}
+
+.open-to{
+  display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;
+}
+.open-tag{
+  font-size:12px;font-weight:600;
+  background:var(--teal-600);color:#fff;
+  border-radius:20px;padding:4px 12px;
+}
+
+/* ─── EXPERIENCE ─────────────────────────────────────── */
+.exp-list{display:flex;flex-direction:column}
+
+.exp-item{
+  display:grid;grid-template-columns:190px 1fr;
+  gap:0 36px;
+  padding:40px 0;
+  border-bottom:1px solid var(--rule);
+  position:relative;
+}
+.exp-item:last-child{border-bottom:none}
+
+/* timeline dot + line */
+.exp-item::before{
+  content:'';position:absolute;
+  left:178px;top:50px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal-600);
+  border:2px solid var(--bg);
+  box-shadow:0 0 0 2px var(--teal-600);
+}
+
+.exp-meta{padding-top:3px}
+.exp-period{
+  font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-4);margin-bottom:6px;
+}
+.exp-co{
+  font-size:14px;font-weight:700;color:var(--teal-700);
+  margin-bottom:2px;
+}
+.exp-loc{font-size:12px;color:var(--ink-4)}
+
+.exp-body{}
+.exp-role{
+  font-size:19px;font-weight:800;color:var(--ink);
+  line-height:1.2;margin-bottom:4px;letter-spacing:-.3px;
+}
+.exp-badge{
+  display:inline-block;
+  background:var(--teal-50);color:var(--teal-700);
+  font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  border:1px solid var(--teal-200);border-radius:20px;
+  padding:2px 9px;margin-left:8px;vertical-align:middle;
+}
+.exp-divider{width:32px;height:2px;background:var(--teal-600);margin:12px 0}
+
+.exp-bullets{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px}
+.exp-bullets li{
+  position:relative;padding-left:16px;
+  font-size:14px;line-height:1.7;color:var(--ink-2);
+}
+.exp-bullets li::before{
+  content:'▸';position:absolute;left:0;top:0;
+  color:var(--teal-500);font-size:11px;line-height:1.9;
+}
+.exp-bullets li strong{color:var(--ink);font-weight:700}
+
+/* ─── COMPETENCIES ───────────────────────────────────── */
+.comp-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:8px;
+}
+.comp-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg-2);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--teal-600);
+  border-radius:var(--r-sm);
+  padding:11px 14px;
+  font-size:13px;font-weight:600;color:var(--ink-2);
+  transition:background .18s,border-left-color .18s;
+}
+.comp-item:hover{background:var(--teal-50);border-left-color:var(--teal-700)}
+
+.industry-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.industry-pill{
+  background:var(--bg-2);border:1px solid var(--rule);
+  border-radius:20px;padding:7px 16px;
+  font-size:12px;font-weight:600;color:var(--ink-3);
+}
+
+/* ─── TOOLS ──────────────────────────────────────────── */
+.tools-table{width:100%;border-collapse:collapse}
+.tools-table tr{border-bottom:1px solid var(--rule)}
+.tools-table tr:last-child{border-bottom:none}
+.tools-table td{padding:14px 0;vertical-align:top}
+.tools-table td:first-child{
+  width:180px;padding-right:24px;
+  font-size:12px;font-weight:700;color:var(--teal-700);
+  padding-top:16px;
+}
+.tools-table td:last-child{
+  font-size:13px;color:var(--ink-3);line-height:1.75;
+}
+
+/* ─── AWARDS ─────────────────────────────────────────── */
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.award-card{
+  background:var(--bg-2);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--teal-600);
+  border-radius:var(--r-lg);
+  padding:24px;
+}
+.award-icon{font-size:26px;margin-bottom:12px;line-height:1}
+.award-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.3}
+.award-desc{font-size:13px;color:var(--ink-3);line-height:1.65}
+
+/* ─── EDUCATION ──────────────────────────────────────── */
+.edu-list{display:flex;flex-direction:column;gap:0}
+.edu-item{
+  display:grid;grid-template-columns:190px 1fr;
+  gap:0 36px;padding:28px 0;
+  border-bottom:1px solid var(--rule);
+  align-items:start;
+}
+.edu-item:last-child{border-bottom:none}
+.edu-period{font-size:11px;font-weight:700;color:var(--ink-4);letter-spacing:.05em;text-transform:uppercase;padding-top:3px}
+.edu-degree{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:4px;letter-spacing:-.3px}
+.edu-school{font-size:14px;font-weight:600;color:var(--teal-600)}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer{
+  background:var(--teal-900);
+  padding:40px var(--side-pad);
+  text-align:center;
+  font-size:13px;color:rgba(255,255,255,.45);
+}
+footer strong{color:rgba(255,255,255,.9);font-weight:600}
+footer a{color:var(--teal-200)}
+.footer-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:5px 14px;margin-bottom:16px;
+  font-size:11px;color:rgba(255,255,255,.5);
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:640px){
+  :root{--side-pad:18px}
+  .exp-item,.edu-item{grid-template-columns:1fr;gap:4px}
+  .exp-item::before{display:none}
+  #topnav a{padding:10px 9px;font-size:10px;letter-spacing:.06em}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════════════ -->
+<nav id="topnav" role="navigation" aria-label="Page sections">
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#competencies">Skills</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════ -->
+<header id="hero" role="banner">
+  <div class="wrap">
+
+    <div class="hero-kicker">Growth Executive &amp; Digital Strategist</div>
+
+    <h1 class="hero-name">Shashank <em>Kumar</em></h1>
+
+    <div class="hero-titles" aria-label="Professional titles">
+      <span>Head of Organic Growth</span>
+      <span>Senior Growth Executive</span>
+      <span>Digital Growth Strategist</span>
+    </div>
+
+    <p class="hero-summary">
+      18 years building digital audiences from the ground up. Scaled platforms to
+      <strong>75M+ monthly active users</strong>, delivered <strong>10&times;&ndash;15&times; traffic growth</strong>
+      at category-leading brands, and built organic growth engines that generate revenue&nbsp;&mdash; not just rankings.
+      Twice invited speaker at the <strong>Google Webmaster Conference</strong>.
+    </p>
+
+    <div class="hero-contact" role="contentinfo">
+      <span class="contact-pill">
+        <span class="ci" aria-hidden="true">&#9993;</span>
+        Email: <a href="mailto:shinu.kr29@gmail.com">shinu.kr29@gmail.com</a>
+      </span>
+      <span class="contact-pill">
+        <span class="ci" aria-hidden="true">&#9990;</span>
+        Phone: <a href="tel:+919811647944">+91 98116 47944</a>
+      </span>
+      <span class="contact-pill">
+        <span class="ci" aria-hidden="true">&#9679;</span>
+        Location: Dubai, UAE &amp; New Delhi, India
+      </span>
+      <span class="contact-pill">
+        <span class="ci" aria-hidden="true">&#9741;</span>
+        LinkedIn: <a href="https://linkedin.com/in/profileshashank" target="_blank" rel="noopener">linkedin.com/in/profileshashank</a>
+      </span>
+    </div>
+
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════
+     IMPACT NUMBERS
+════════════════════════════════════════════════════════ -->
+<section id="impact" aria-label="Key performance numbers">
+  <div class="impact-grid">
+    <div class="impact-cell">
+      <div class="impact-num">18+</div>
+      <div class="impact-lbl">Years in Digital Growth</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">75M+</div>
+      <div class="impact-lbl">Monthly Active Users Scaled</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">10&times;</div>
+      <div class="impact-lbl">Traffic Growth Delivered</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">250%</div>
+      <div class="impact-lbl">US Traffic Growth at Sportskeeda</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">100%</div>
+      <div class="impact-lbl">Organic Growth at Upstox</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">2&times;</div>
+      <div class="impact-lbl">Google Webmaster Speaker</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════════════ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <p class="sec-eyebrow" aria-hidden="true">About</p>
+    <div class="about-cols">
+
+      <div class="about-body">
+        <h2 class="sec-heading">Growth executive who connects strategy to measurable revenue.</h2>
+        <p>
+          I started building digital audiences <strong>18 years ago</strong> with a handful of pages and a lot of
+          persistence. Today, I've scaled platforms to <strong>75M+ monthly active users</strong>, delivered 10&times;
+          traffic growth at category-leading brands, and built organic growth engines that generate revenue &mdash; not just rankings.
+        </p>
+        <p>
+          I'm a growth executive who connects <strong>organic acquisition, paid performance, content strategy,
+          CRO, and product thinking</strong> into a single, measurable system. I own P&amp;L. I lead
+          cross-functional teams. And I've done it across FinTech, EdTech, media, sports, and AI at brands like
+          <strong>Upstox, QuillBot (Course Hero), Byju's Group, Sportskeeda,</strong> and <strong>Times Group.</strong>
+        </p>
+        <p>
+          My work at Times Group was featured as a <strong>Google Webmaster Conference case study</strong>,
+          demonstrating enterprise-scale SEO impact at 25M+ MAU &mdash; and I've been twice invited as a speaker
+          at the same conference to present data-driven organic growth strategies to developers and webmasters nationwide.
+        </p>
+      </div>
+
+      <aside class="about-sidebar" aria-label="Quick facts">
+        <div class="sidebar-card">
+          <div class="sidebar-card-label">&#9679; Current Role</div>
+          <div class="sidebar-card-body">
+            <strong>Chief Strategist &mdash; Growth &amp; Digital Operations</strong><br>
+            RG Media &nbsp;&middot;&nbsp; Dubai, UAE<br>
+            <em style="font-size:12px;color:var(--ink-4)">Sep 2025 &ndash; Present</em>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-label">&#9741; Open To</div>
+          <div class="sidebar-card-body">
+            <div class="open-to">
+              <span class="open-tag">Dubai, UAE</span>
+              <span class="open-tag">India</span>
+              <span class="open-tag">Remote</span>
+              <span class="open-tag">Global</span>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-label">&#9670; Industries</div>
+          <div class="sidebar-card-body">
+            FinTech &nbsp;&middot;&nbsp; EdTech &nbsp;&middot;&nbsp; Digital Media &nbsp;&middot;&nbsp;
+            Sports &nbsp;&middot;&nbsp; Music Streaming &nbsp;&middot;&nbsp; AI Tools &nbsp;&middot;&nbsp;
+            eCommerce &nbsp;&middot;&nbsp; Real Estate
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     EXPERIENCE
+════════════════════════════════════════════════════════ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <p class="sec-eyebrow" aria-hidden="true">Work Experience</p>
+    <h2 class="sec-heading">18 years. Category-leaders. Measurable results.</h2>
+
+    <div class="exp-list" role="list">
+
+      <!-- ── RG Media ── -->
+      <article class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <p class="exp-period">Sep 2025 &ndash; Present</p>
+          <p class="exp-co">RG Media</p>
+          <p class="exp-loc">Dubai, UAE</p>
+        </div>
+        <div class="exp-body">
+          <h3 class="exp-role">Chief Strategist &mdash; Growth &amp; Digital Operations <span class="exp-badge">Current</span></h3>
+          <div class="exp-divider" aria-hidden="true"></div>
+          <ul class="exp-bullets" aria-label="Key achievements">
+            <li>Lead end-to-end growth and business strategy for a <strong>6-website multi-brand digital media network</strong> with full P&amp;L ownership across product, marketing, and revenue functions; build platforms from zero to high-traffic, monetisable assets.</li>
+            <li>Architect scalable operational frameworks and real-time KPI dashboards that unify editorial, design, tech, and marketing teams &mdash; delivering complete visibility into traffic, engagement, and monetisation performance.</li>
+            <li>Drive concurrent organic acquisition, paid growth, content strategy, and data analytics initiatives, establishing data-led decision-making standards across all properties.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ── Upstox ── -->
+      <article class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <p class="exp-period">Jun 2024 &ndash; Aug 2025</p>
+          <p class="exp-co">Upstox</p>
+          <p class="exp-loc">India</p>
+        </div>
+        <div class="exp-body">
+          <h3 class="exp-role">Head of Growth &amp; Organic Acquisitions</h3>
+          <div class="exp-divider" aria-hidden="true"></div>
+          <ul class="exp-bullets">
+            <li>Delivered all-time high organic traffic; built News SEO from scratch, making Upstox the <strong>only FinTech brand</strong> competing in Google Top Stories alongside major national business news publishers.</li>
+            <li>Achieved <strong>100% growth in organic traffic</strong> including 40% incremental uplift from Google Discover and Google News; led a full CRO-focused website revamp resulting in <strong>10&times; traffic growth</strong>.</li>
+            <li>Drove <strong>10&times; improvement in People Also Ask (PAA)</strong> positioning; aligned organic growth roadmap with product and engineering on a conversion-led ecosystem redesign that measurably lifted lead generation.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ── QuillBot ── -->
+      <article class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <p class="exp-period">Jun 2023 &ndash; Jun 2024</p>
+          <p class="exp-co">QuillBot (Course Hero)</p>
+          <p class="exp-loc">Remote / Global</p>
+        </div>
+        <div class="exp-body">
+          <h3 class="exp-role">Director &mdash; Organic Growth</h3>
+          <div class="exp-divider" aria-hidden="true"></div>
+          <ul class="exp-bullets">
+            <li>Achieved <strong>40% YoY growth</strong> in US organic traffic; secured <strong>Top 1 and Top 3 rankings</strong> for the most competitive AI tools keywords globally, significantly reducing paid acquisition dependency.</li>
+            <li>Extended growth strategy to <strong>Scribbr, Language Tool, and Symbolab</strong>; drove multilingual European expansion and established SEO-first website architectures across all brands in the Learneo portfolio.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ── Sportskeeda ── -->
+      <article class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <p class="exp-period">Nov 2022 &ndash; Jun 2023</p>
+          <p class="exp-co">Absolute Sports &mdash; Sportskeeda</p>
+          <p class="exp-loc">India</p>
+        </div>
+        <div class="exp-body">
+          <h3 class="exp-role">Head of Search &amp; Organic Growth</h3>
+          <div class="exp-divider" aria-hidden="true"></div>
+          <ul class="exp-bullets">
+            <li>Delivered <strong>250% US traffic growth</strong> and 2&times; UK traffic growth; built an evergreen organic funnel generating 10&times; traffic within 8 months, directly contributing to international revenue expansion.</li>
+            <li>Orchestrated a live surge strategy during Super Bowl coverage, achieving <strong>record traffic peaks</strong> through precision content execution and real-time technical SEO response.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ── Byju's ── -->
+      <article class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <p class="exp-period">Jan 2022 &ndash; Nov 2022</p>
+          <p class="exp-co">Byju's Group</p>
+          <p class="exp-loc">Bengaluru, India</p>
+        </div>
+        <div class="exp-body">
+          <h3 class="exp-role">Associate Director &mdash; Growth (International)</h3>
+          <div class="exp-divider" aria-hidden="true"></div>
+          <ul class="exp-bullets">
+            <li>Achieved <strong>10&times; organic traffic growth in the US</strong> within 12 months; directed relaunch of Byju's, Aakash, Toppr, and Merination international sites with organic-first architecture, measurably reducing paid CAC.</li>
+            <li>Led Google beta partnerships to pilot emerging organic acquisition features; developed multi-brand international growth roadmaps aligned to group-level revenue targets across <strong>12 countries</strong>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ── Times Group ── -->
+      <article class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <p class="exp-period">Sep 2018 &ndash; Jan 2022</p>
+          <p class="exp-co">Times Group (BCCL)</p>
+          <p class="exp-loc">Noida, India</p>
+        </div>
+        <div class="exp-body">
+          <h3 class="exp-role">Organic Growth Lead</h3>
+          <div class="exp-divider" aria-hidden="true"></div>
+          <ul class="exp-bullets">
+            <li>Embedded in the central SEO team for India's largest digital media portfolio &mdash; <strong>TOI, Economic Times, ET Money, Times Prime, Samayam</strong> and all regional language properties.</li>
+            <li>Built the complete organic growth funnel for Times Now Network; launched ZOOM TV's digital property and scaled it to <strong>20M MAU within 12 months</strong>; recovered Times Now from <strong>2 separate Google manual penalties</strong> within 11 months of sustained technical remediation.</li>
+            <li>Grew Gaana &mdash; India's leading music streaming platform &mdash; <strong>2&times; in organic traffic</strong> through content architecture optimisation, structured data, and technical SEO.</li>
+            <li>Spearheaded the launch of Shop.MensXP.com, establishing its eCommerce search presence from zero in a competitive lifestyle retail vertical. Strengthened MagicBricks' organic search share in India's highly competitive real estate vertical.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ── Zee Media ── -->
+      <article class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <p class="exp-period">Aug 2017 &ndash; Sep 2018</p>
+          <p class="exp-co">Zee Media Corporation</p>
+          <p class="exp-loc">India</p>
+        </div>
+        <div class="exp-body">
+          <h3 class="exp-role">Senior Manager &mdash; Growth</h3>
+          <div class="exp-divider" aria-hidden="true"></div>
+          <ul class="exp-bullets">
+            <li>Drove <strong>2&times; growth</strong> for Zeenews, <strong>5&times; for Zee Business</strong>, and <strong>10&times; for regional properties</strong>; increased organic share by 50% and tripled top-10 keyword rankings within 12 months.</li>
+            <li>Developed multi-platform Annual Operating Plans (AOPs) and established a content syndication distribution stream that expanded organic reach across publishing channels.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ── Early Career ── -->
+      <article class="exp-item" role="listitem">
+        <div class="exp-meta">
+          <p class="exp-period">2009 &ndash; 2017</p>
+          <p class="exp-co">Info Edge India &middot; Times Internet &middot; ABP News Network &middot; Zee Media</p>
+          <p class="exp-loc">India</p>
+        </div>
+        <div class="exp-body">
+          <h3 class="exp-role">Senior Manager / Manager / Digital Acquisition Lead</h3>
+          <div class="exp-divider" aria-hidden="true"></div>
+          <ul class="exp-bullets">
+            <li>Scaled Zee Media's WION and DNA digital presence from <strong>100K users (2009) to 50M MAU (2015)</strong>; among the first publishers in India to be included in <strong>Google News for regional languages</strong>.</li>
+            <li>Scaled ABP network traffic from <strong>2M to 20M monthly users</strong>; built entertainment site Filmymonkey and led full CMS migration from Ecenic to WordPress for scalability.</li>
+            <li>Delivered <strong>200% user growth</strong> at ABPLive.in; managed organic growth across Naukri, 99acres, Jeevansathi, and NaukriGulf &mdash; among India's most competitive digital properties.</li>
+            <li>Launched Samayam.com's multilingual search presence and built Zee Media's early digital audience acquisition base from the ground up.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     COMPETENCIES
+════════════════════════════════════════════════════════ -->
+<section class="section" id="competencies">
+  <div class="wrap">
+    <p class="sec-eyebrow" aria-hidden="true">Core Competencies</p>
+    <h2 class="sec-heading">What I bring to the table.</h2>
+
+    <div class="comp-grid" role="list" aria-label="Core competencies">
+      <div class="comp-item" role="listitem">Growth Strategy &amp; Execution</div>
+      <div class="comp-item" role="listitem">Organic &amp; Paid Acquisition</div>
+      <div class="comp-item" role="listitem">P&amp;L Ownership</div>
+      <div class="comp-item" role="listitem">Product-Led Growth</div>
+      <div class="comp-item" role="listitem">Technical SEO / News SEO</div>
+      <div class="comp-item" role="listitem">CRO &amp; UX Optimisation</div>
+      <div class="comp-item" role="listitem">Content &amp; Editorial Strategy</div>
+      <div class="comp-item" role="listitem">Multi-Brand Portfolio Management</div>
+      <div class="comp-item" role="listitem">Revenue Optimisation</div>
+      <div class="comp-item" role="listitem">Attribution Modelling</div>
+      <div class="comp-item" role="listitem">Cross-Functional Leadership</div>
+      <div class="comp-item" role="listitem">OKR &amp; Performance Frameworks</div>
+      <div class="comp-item" role="listitem">Data-Led Decision Making</div>
+      <div class="comp-item" role="listitem">Multilingual &amp; International Markets</div>
+      <div class="comp-item" role="listitem">Digital Transformation</div>
+      <div class="comp-item" role="listitem">Stakeholder Communication</div>
+      <div class="comp-item" role="listitem">Scalable Systems Architecture</div>
+      <div class="comp-item" role="listitem">Funnel Analytics &amp; Cohorts</div>
+    </div>
+
+    <div class="industry-row" aria-label="Industry experience">
+      <span class="industry-pill">FinTech</span>
+      <span class="industry-pill">EdTech</span>
+      <span class="industry-pill">Digital Media</span>
+      <span class="industry-pill">Sports</span>
+      <span class="industry-pill">Music Streaming</span>
+      <span class="industry-pill">eCommerce</span>
+      <span class="industry-pill">Real Estate</span>
+      <span class="industry-pill">AI Tools</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     TOOLS & TECHNOLOGIES
+════════════════════════════════════════════════════════ -->
+<section class="section" id="tools">
+  <div class="wrap">
+    <p class="sec-eyebrow" aria-hidden="true">Tools &amp; Technologies</p>
+    <h2 class="sec-heading">Full-stack growth toolkit.</h2>
+
+    <table class="tools-table" role="table" aria-label="Tools and technologies by category">
+      <tbody>
+        <tr>
+          <td>Organic Growth &amp; SEO</td>
+          <td>Google Search Console &middot; Ahrefs &middot; SEMrush &middot; Screaming Frog &middot; Moz &middot; SurferSEO &middot; BrightEdge &middot; Sitebulb &middot; Google Trends &middot; BuzzSumo &middot; Google News &amp; Discover</td>
+        </tr>
+        <tr>
+          <td>Marketing &amp; Paid</td>
+          <td>Google Ads &middot; Meta Ads Manager &middot; Hootsuite &middot; Sprout Social &middot; CRM Platforms</td>
+        </tr>
+        <tr>
+          <td>Data &amp; Analytics</td>
+          <td>Google Analytics (GA4) &middot; Looker Studio &middot; Amplitude &middot; Tableau &middot; Power BI &middot; BigQuery &middot; Segment &middot; SQL (working knowledge) &middot; Google Data Studio</td>
+        </tr>
+        <tr>
+          <td>Product, CRO &amp; UX</td>
+          <td>Hotjar &middot; Mixpanel &middot; FullStory &middot; Figma &middot; JIRA &middot; Confluence &middot; Notion &middot; Trello &middot; A/B Testing Frameworks</td>
+        </tr>
+        <tr>
+          <td>Content &amp; CMS</td>
+          <td>WordPress &middot; Contentful &middot; Custom CMS &middot; Clearscope &middot; MarketMuse &middot; Frase &middot; Agile / Sprint Planning &middot; OKR Frameworks</td>
+        </tr>
+        <tr>
+          <td>Growth &amp; Experimentation</td>
+          <td>Funnel Analytics &middot; Cohort Analysis &middot; User Journey Mapping &middot; Retention Analysis</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     AWARDS & RECOGNITION
+════════════════════════════════════════════════════════ -->
+<section class="section" id="awards">
+  <div class="wrap">
+    <p class="sec-eyebrow" aria-hidden="true">Awards &amp; Recognition</p>
+    <h2 class="sec-heading">Industry recognition.</h2>
+
+    <div class="awards-grid">
+      <div class="award-card">
+        <div class="award-icon" aria-hidden="true">&#9733;</div>
+        <h3 class="award-title">Twice Invited Speaker &mdash; Google Webmaster Conference</h3>
+        <p class="award-desc">Presented data-driven organic growth strategies to developers and webmasters nationwide, representing two of India's largest digital media organisations.</p>
+      </div>
+      <div class="award-card">
+        <div class="award-icon" aria-hidden="true">&#9679;</div>
+        <h3 class="award-title">Google Webmaster Conference Case Study &mdash; Times Group</h3>
+        <p class="award-desc">Times Group's organic growth strategy was selected as a Google case study, demonstrating enterprise-scale SEO impact at 25M+ MAU within India's largest digital media portfolio.</p>
+      </div>
+      <div class="award-card">
+        <div class="award-icon" aria-hidden="true">&#9670;</div>
+        <h3 class="award-title">First Publisher &mdash; Google News (Regional Languages, India)</h3>
+        <p class="award-desc">Among the first publishers in India included in Google News for regional languages &mdash; a milestone that set the foundation for multilingual SEO at scale across the Zee and India.com network.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     EDUCATION
+════════════════════════════════════════════════════════ -->
+<section class="section" id="education">
+  <div class="wrap">
+    <p class="sec-eyebrow" aria-hidden="true">Education</p>
+    <h2 class="sec-heading">Academic background.</h2>
+
+    <div class="edu-list">
+      <div class="edu-item">
+        <p class="edu-period">2021 &ndash; Present</p>
+        <div>
+          <h3 class="edu-degree">MBA, Business Management</h3>
+          <p class="edu-school">NMIMS, Delhi</p>
+        </div>
+      </div>
+      <div class="edu-item">
+        <p class="edu-period">2011 &ndash; 2014</p>
+        <div>
+          <h3 class="edu-degree">Bachelor of Co-operative Management</h3>
+          <p class="edu-school">VMRF, Salem</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="footer-badge">Open to Dubai, UAE &nbsp;&middot;&nbsp; India &nbsp;&middot;&nbsp; Remote / Global leadership roles</div>
+    <p style="margin-bottom:10px">
+      <strong>Shashank Kumar</strong> &nbsp;&mdash;&nbsp;
+      Head of Organic Growth &nbsp;&middot;&nbsp; Senior Growth Executive &nbsp;&middot;&nbsp; Digital Growth Strategist
+    </p>
+    <p>
+      &#9993; <a href="mailto:shinu.kr29@gmail.com">shinu.kr29@gmail.com</a>
+      &nbsp;&nbsp;&#9990;&nbsp; <a href="tel:+919811647944">+91 98116 47944</a>
+      &nbsp;&nbsp;&#9741;&nbsp; <a href="https://linkedin.com/in/profileshashank" target="_blank" rel="noopener">linkedin.com/in/profileshashank</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
